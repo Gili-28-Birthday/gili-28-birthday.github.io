@@ -983,6 +983,8 @@ button:focus{outline:none}
 @media (min-aspect-ratio:1/1){ #milkStage{--cw:min(70vh,60vw)} .mk-hp{left:50%; right:auto; width:min(620px,calc(100vw - 200px)); translate:-50% 0} .carton{bottom:17%} }
 @media (min-aspect-ratio:1/1) and (max-height:520px){ .mk-hp{top:8px} .stage-hint{bottom:2%; font-size:30px} }
 @media (min-aspect-ratio:1/1){ .carton{transform-origin:50% 100%; transition:scale .5s} #milkStage.ko .carton{scale:.84} .stage-win b{font-size:min(66px,7.5vh)} .stage-win b + b{font-size:min(104px,12vh)} .stage-win{top:3vh; -webkit-text-stroke-width:min(13px,1.9vh)} }
+/* v134: after the fight nothing inside may stay "visible": a child with visibility:visible in a hidden parent still catches taps (it blocked the whole page) */
+#milkStage:not(.show),#milkStage:not(.show) *{visibility:hidden !important; pointer-events:none !important}
 </style>
 <style>
 /* painted emoji: smiles, then winks with a small hop */
@@ -2350,7 +2352,7 @@ $('#cake').addEventListener('click', e => {
 
 
 /* ---- no-milk smash ---- */
-const MILK_HP = 10;
+const MILK_HP = 17;
 const MILK = ['#ffffff','#fff7ea','#f4efe6'];
 const badge = $('#milkBadge'), stage = $('#milkStage'), carton = $('#carton'), cartonIn = $('#cartonIn');
 const cracks = [...carton.querySelectorAll('.crack')];
@@ -2963,7 +2965,7 @@ function milkPour(mid, done){
   hit = (x, y, dir) => { inFlight--; if(mode !== 'fight') return; hp--; buzz(); sfx('milk.punch'); life(hp/MILK_HP); const last = hp <= 0, w = last ? 330 : rand(190, 235), r = rand(-25, 25);
     fly(Math.random() < .5 ? ART.star1 : ART.star2, w, x, y, [{transform:`rotate(${r - 20}deg) scale(.25)`, opacity:1}, {transform:`rotate(${r}deg) scale(1.12)`, offset:.28}, {transform:`rotate(${r + 4}deg) scale(1)`, offset:.62, opacity:1}, {transform:`rotate(${r + 10}deg) scale(1.25)`, opacity:0}], {duration:last ? 460 : 300, easing:'ease-out'});
     spray(x, y, dir, last ? 16 : 7, last ? 330 : 210); quake(last ? 24 : 9, last ? 520 : 210); if(last || Math.random() < .6) spill(x, y, 0, dir); if(last) return defeat(dir);
-    white(.22, 110); if(hp === MILK_HP/2){ carton.classList.add('weak'); spill(x, y, 60, -dir); }
+    white(.22, 110); if(hp === Math.floor(MILK_HP/2)){ carton.classList.add('weak'); spill(x, y, 60, -dir); }
     pose('ouch'); clearTimeout(hit.t); hit.t = setTimeout(rest, 300); body.getAnimations().forEach(a => a.cancel());
     // held for a moment at full squash, that is what makes it feel heavy
     body.animate([{transform:'none'}, {transform:`translateX(${dir*7}%) rotate(${dir*11}deg) scale(.88,1.07)`, offset:.1}, {transform:`translateX(${dir*9}%) rotate(${dir*13}deg) scale(.86,1.08)`, offset:.34, easing:'ease-in-out'}, {transform:`translateX(${-dir*2.5}%) rotate(${-dir*5}deg) scale(1.05,.95)`, offset:.7}, {transform:'none'}], {duration:400, easing:'ease-out'}); };
