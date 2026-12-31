@@ -922,6 +922,30 @@ button:focus{outline:none}
 .pf-low{width:52%; left:-11%; bottom:-5%; transform-origin:40% 70%} .pf-up{width:31%; right:1%; top:1.5%; transform-origin:60% 40%}
 .pf-cam{width:27%; right:-6%; bottom:-2%; pointer-events:auto; cursor:pointer; transform-origin:50% 90%}
 .pf-flash{position:absolute; inset:0; z-index:99999; pointer-events:none; opacity:0; background:radial-gradient(circle at 80% 85%,#fff 20%,rgba(255,255,255,.75))}
+/* ===== TYPE PASS (v127): one bold lettering for the whole card = Suez One, cream or colour fill, thick round plum outline, short solid drop. ===== */
+.stage-hint,.stage-win,.gg-tlbl,.gg-pop,.gg-start h2,.gg-end h2,.gg-wail,.gg-crytxt,.gg-bonus{
+  paint-order:stroke fill; stroke-linejoin:round; -webkit-text-stroke:7px var(--ink); text-shadow:none; letter-spacing:.5px; filter:drop-shadow(0 4px 0 var(--ink))}
+/* milk scene */
+.stage-hint{font-size:min(68px,17.5vw); line-height:1; letter-spacing:2px; -webkit-text-stroke-width:12px; color:var(--mustard); filter:drop-shadow(0 6px 0 var(--ink)) drop-shadow(0 12px 8px rgba(40,8,26,.45));
+  transform:none; translate:-50% 0; bottom:calc(9% + env(safe-area-inset-bottom)); animation:tyHit .9s cubic-bezier(.3,1.5,.5,1) infinite}
+@keyframes tyHit{0%,100%{transform:rotate(-4deg) scale(1)} 18%{transform:rotate(-7deg) scale(1.14)} 36%{transform:rotate(1deg) scale(.97)} 55%{transform:rotate(-4deg) scale(1.03)}}
+.stage-win{display:flex; flex-direction:column; align-items:center; gap:2px; direction:rtl; background:none; box-shadow:none; padding:0; line-height:1; z-index:60; color:var(--cream); -webkit-text-stroke-width:13px; letter-spacing:2px;
+  filter:drop-shadow(0 7px 0 var(--ink)) drop-shadow(0 14px 9px rgba(40,8,26,.45)); top:calc(5% + env(safe-area-inset-top)); transform:translate(-50%,0) rotate(-4deg); visibility:hidden; transition:none}
+.stage-win b{font-weight:400; display:block; font-size:min(66px,17vw)} .stage-win b + b{font-size:min(104px,27vw); color:var(--mustard); margin-top:-4px}
+.stage-win.show{transform:translate(-50%,0) rotate(-4deg); visibility:visible}
+.stage-win.show b{animation:tySlam .5s cubic-bezier(.3,1.5,.5,1) both} .stage-win.show b + b{animation:tySlam .55s .22s cubic-bezier(.3,1.5,.5,1) both, tyShake .5s .85s ease-in-out infinite alternate}
+@keyframes tySlam{0%{opacity:0; transform:scale(2.6) rotate(8deg)} 45%{opacity:1; transform:scale(.88) rotate(-2deg)} 70%{transform:scale(1.08)} 100%{opacity:1; transform:none}}
+@keyframes tyShake{from{transform:rotate(-1.5deg) scale(1)} to{transform:rotate(1.5deg) scale(1.05)}}
+/* garlic game */
+.gg-tlbl{font-size:27px} .gg-tlbl.bad{font-size:32px} .gg-tlbl.drag{font-size:min(32px,8vw)} .gg-tlbl.good{color:#8dff9e} .gg-tlbl.bad{color:#ff7d88}
+.gg-pop{font-size:27px; -webkit-text-stroke-width:6px; filter:none} .gg-pop.bad{font-size:31px; color:#ff7d88}
+.gg-start h2,.gg-end h2{font-size:min(56px,14.5vw); -webkit-text-stroke-width:10px; filter:drop-shadow(0 6px 0 var(--ink))}
+.gg-wail{font-size:44px; -webkit-text-stroke-width:9px} .gg-crytxt{font-size:31px; -webkit-text-stroke-width:8px}
+.gg-bonus{-webkit-text-stroke-width:10px; filter:drop-shadow(0 6px 0 var(--ink))}
+/* buttons and the save sheet */
+#saveBtn,.gg-btn,.sheet-ok{font-family:'Suez One',serif; font-weight:400; paint-order:stroke fill; -webkit-text-stroke:5px var(--ink); text-shadow:none; letter-spacing:.5px}
+#saveBtn{font-size:34px; -webkit-text-stroke-width:7px} .gg-btn{font-size:27px} .sheet-ok{font-size:23px} .gg-btn.alt{font-size:20px; -webkit-text-stroke:0}
+.sheet h3{font-size:30px; line-height:1.1; color:var(--pink); paint-order:stroke fill; -webkit-text-stroke:6px var(--ink); filter:drop-shadow(0 3px 0 var(--ink))}
 </style>
 <style>
 /* painted emoji: smiles, then winks with a small hop */
@@ -1210,7 +1234,7 @@ html:not(.c3-ready) #cover *{animation-play-state:paused !important; transition:
     </div>
   </div>
   <p class="stage-hint" id="stageHint">תני לו!</p>
-  <div class="stage-win" id="stageWin">חרא על חלב!</div>
+  <div class="stage-win" id="stageWin" aria-label="חרא על חלב!"><b>חרא על</b><b>חלב!</b></div>
 </div>
 
 <canvas id="fx"></canvas>
