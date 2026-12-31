@@ -2083,7 +2083,7 @@ letterEl.addEventListener('click', e => { if(e.target === letterEl) closeLetter(
     const goodChance = .68;
     // bonus jar: after 5 s, ~7% of spawns, max 2 a game, never two on screen (#confit = first spawn is the jar, for previewing)
     const special = force === undefined && specials < 2 && !items.some(it => it.def.special) && caught < GOAL - 1
-      && ((location.hash === '#confit' && specials === 0) || (elapsed > 5 && Math.random() < .07));
+      && ((location.hash === '#confit' && specials === 0) || (elapsed > 5 && Math.random() < (specials === 0 && (caught >= 10 || elapsed > 12) ? 1 : .07)));
     const isGood = special || (force === undefined ? Math.random() < goodChance : force);
     const def = special ? CONFIT : isGood ? GOOD[Math.floor(Math.random()*GOOD.length)] : BAD[Math.floor(Math.random()*BAD.length)];
     if(special) specials++;
@@ -2984,8 +2984,8 @@ function milkPour(mid, done){
       body.animate([{transform:'scale(1.25,.7)'}, {transform:'translateY(-6%) scale(.94,1.08)', offset:.4}, {transform:'scale(1.05,.95)', offset:.72}, {transform:'none'}], {duration:520, easing:'ease-out'}); };
     at(1200, () => { sfx('milk.win'); $('#stageWin').classList.add('show'); burst(innerWidth/2, innerHeight*.2, 90, 15); }); at(1550, middleFingers); at(5000, clearFingers);
     at(5150, () => { sfx('milk.open'); leave(); }); };
-  // 0.2 s between punches (his ask 12-31). A tap that comes too early is not lost: one waits for its turn and still lands where she tapped
-  const GAP = 200, throwPunch = punchAt; let nextAt = 0, waiting = false;
+  // 0.1 s between punches (his ask 12-31, was 0.2). A tap that comes too early is not lost: one waits for its turn and still lands where she tapped
+  const GAP = 100, throwPunch = punchAt; let nextAt = 0, waiting = false;
   punchAt = () => { if(waiting) return; const now = performance.now(); if(now >= nextAt){ nextAt = now + GAP; return throwPunch(); } waiting = true;
     setTimeout(() => { waiting = false; if(mode !== 'fight' || hp - inFlight <= 0) return; nextAt = performance.now() + GAP; if(tap) tap.t = performance.now(); throwPunch(); }, nextAt - now); };
 })();
