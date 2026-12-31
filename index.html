@@ -2984,6 +2984,10 @@ function milkPour(mid, done){
       body.animate([{transform:'scale(1.25,.7)'}, {transform:'translateY(-6%) scale(.94,1.08)', offset:.4}, {transform:'scale(1.05,.95)', offset:.72}, {transform:'none'}], {duration:520, easing:'ease-out'}); };
     at(1200, () => { sfx('milk.win'); $('#stageWin').classList.add('show'); burst(innerWidth/2, innerHeight*.2, 90, 15); }); at(1550, middleFingers); at(5000, clearFingers);
     at(5150, () => { sfx('milk.open'); leave(); }); };
+  // 0.2 s between punches (his ask 12-31). A tap that comes too early is not lost: one waits for its turn and still lands where she tapped
+  const GAP = 200, throwPunch = punchAt; let nextAt = 0, waiting = false;
+  punchAt = () => { if(waiting) return; const now = performance.now(); if(now >= nextAt){ nextAt = now + GAP; return throwPunch(); } waiting = true;
+    setTimeout(() => { waiting = false; if(mode !== 'fight' || hp - inFlight <= 0) return; nextAt = performance.now() + GAP; if(tap) tap.t = performance.now(); throwPunch(); }, nextAt - now); };
 })();
 </script>
 <script>
