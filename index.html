@@ -947,6 +947,42 @@ button:focus{outline:none}
 #saveBtn{font-size:34px; -webkit-text-stroke-width:7px} .gg-btn{font-size:27px} .sheet-ok{font-size:23px} .gg-btn.alt{font-size:20px; -webkit-text-stroke:0}
 .sheet h3{font-size:30px; line-height:1.1; color:var(--pink); paint-order:stroke fill; -webkit-text-stroke:6px var(--ink); filter:drop-shadow(0 3px 0 var(--ink))}
 #saveWrap{display:none !important}      /* v128: no save button (his call), the guide behind it is unreachable */
+/* ===== MILK BOSS FIGHT (v129) ===== */
+#milkStage{--cw:min(104vw,470px); background:#2c0d1f; overflow:hidden; transition:opacity .22s, visibility .22s}
+.mk-world{position:absolute; inset:-14px; will-change:transform}
+.mk-bg{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 100%}
+.mk-flash{position:absolute; inset:0; background:#fff; opacity:0; pointer-events:none; z-index:8}
+.carton{position:absolute; left:50%; top:auto; bottom:15.5%; width:var(--cw); margin-left:calc(var(--cw)/-2); transform:none; aspect-ratio:var(--mk-r,1); z-index:2}
+.mk-sh{position:absolute; left:14%; right:14%; bottom:-3.5%; height:11%; border-radius:50%; background:radial-gradient(closest-side,rgba(44,6,28,.75),rgba(44,6,28,.4) 60%,transparent)}
+.carton-in,.carton.dead .carton-in{position:absolute; inset:0; transform:none; transition:none; transform-origin:50% 100%}
+.mk-bob{position:absolute; inset:0; transform-origin:50% 100%}
+#milkStage.show .carton:not(.dead) .mk-bob{animation:mkBob .62s ease-in-out infinite alternate}
+#milkStage.show .carton.weak:not(.dead) .mk-bob{animation:mkWob 1.1s ease-in-out infinite alternate}
+.mk-pose{position:absolute; inset:0; visibility:hidden} .mk-pose img{width:100%; height:100%; display:block}
+.mk-pose b{position:absolute; translate:-50% -50%; font:400 calc(var(--cw)*.088) 'Suez One',serif; line-height:1; color:#fff; white-space:nowrap; paint-order:stroke fill; -webkit-text-stroke:5px #14508a}
+.mk-pose.on{visibility:visible}
+.mk-puddle{position:absolute; left:50%; bottom:-7%; width:122%; translate:-50% 0; transform:scale(0); z-index:-1}
+.mk-stars{position:absolute; left:0; top:0; width:100%; height:100%; visibility:hidden} .carton.dead .mk-stars{visibility:visible}
+.mk-stars i{position:absolute; left:50%; top:18%; width:0; height:0; animation:mkOrb 1.5s linear infinite} .mk-stars i:nth-child(2){animation-delay:-.5s} .mk-stars i:nth-child(3){animation-delay:-1s}
+.mk-stars svg{position:absolute; width:34px; left:-17px; top:-17px}
+.mk-fx{position:absolute; left:0; top:0; z-index:5; pointer-events:none}
+.mk-spot{position:absolute; z-index:1; pointer-events:none}
+.mk-hp{position:absolute; z-index:9; top:calc(18px + env(safe-area-inset-top)); left:18px; right:88px; height:50px; direction:rtl; display:flex; align-items:center; gap:10px; transition:opacity .2s}
+.mk-hp span{font:400 34px/1 'Suez One',serif; color:#fff; paint-order:stroke fill; -webkit-text-stroke:8px var(--ink); filter:drop-shadow(0 4px 0 var(--ink))}
+.mk-bar{position:relative; flex:1; height:26px; border-radius:99px; border:4px solid var(--ink); background:#4a1530; box-shadow:0 4px 0 var(--ink),inset 0 3px 5px rgba(0,0,0,.45); overflow:hidden}
+.mk-bar i{position:absolute; inset:0; transform-origin:100% 50%; border-radius:0} .mk-bar .lag{background:#fff; transition:transform .45s .16s ease-out} .mk-bar .now{background:linear-gradient(#ff9dbf 0 34%,#ff3f7f 34% 100%); transition:transform .08s}
+.mk-hp.low .now{background:linear-gradient(#ffd97a 0 34%,#ff7a1f 34% 100%); animation:mkLow .36s ease-in-out infinite alternate}
+#milkStage.ko .mk-hp{opacity:0}
+.stage-hint{bottom:calc(4% + env(safe-area-inset-bottom)); z-index:9} #milkStage.intro .stage-hint{visibility:hidden !important}
+.arm{z-index:47}
+@keyframes mkBob{0%{transform:translateX(-1.2%) rotate(-1.6deg) scale(1.025,.975)} 50%{transform:translateY(-2.2%) scale(.985,1.02)} 100%{transform:translateX(1.2%) rotate(1.6deg) scale(1.025,.975)}}
+@keyframes mkWob{0%{transform:rotate(-5deg) scale(1.02,.97)} 100%{transform:rotate(5deg) scale(.99,1.01)}}
+@keyframes mkOrb{0%{transform:translate(-78px,0) scale(.85)} 25%{transform:translate(0,15px) scale(1.15)} 50%{transform:translate(78px,0) scale(.85)} 75%{transform:translate(0,-15px) scale(.6)} 100%{transform:translate(-78px,0) scale(.85)}}
+@keyframes mkLow{from{filter:brightness(1)} to{filter:brightness(1.35)}}
+/* wide screens (PC, sideways phone): the wide ring, the boss sized by the height so all of him fits */
+@media (min-aspect-ratio:1/1){ #milkStage{--cw:min(70vh,60vw)} .mk-hp{left:50%; right:auto; width:min(620px,calc(100vw - 200px)); translate:-50% 0} .carton{bottom:17%} }
+@media (min-aspect-ratio:1/1) and (max-height:520px){ .mk-hp{top:8px} .stage-hint{bottom:2%; font-size:30px} }
+@media (min-aspect-ratio:1/1){ .carton{transform-origin:50% 100%; transition:scale .5s} #milkStage.ko .carton{scale:.84} .stage-win b{font-size:min(66px,7.5vh)} .stage-win b + b{font-size:min(104px,12vh)} .stage-win{top:3vh; -webkit-text-stroke-width:min(13px,1.9vh)} }
 </style>
 <style>
 /* painted emoji: smiles, then winks with a small hop */
@@ -2833,6 +2869,119 @@ const RINGS = (() => {
     [upb, mid].forEach(b => kick(b, [{transform:'rotate(0)'}, {transform:'rotate(-6deg) scale(1.08)', offset:.35}, {transform:'rotate(3deg)', offset:.7}, {transform:'rotate(0)'}], 760));
   });
   cam.addEventListener('click', () => { const r = cam.getBoundingClientRect(); box.dispatchEvent(new MouseEvent('click', {bubbles:true, clientX:r.left + r.width/2, clientY:r.top + r.height/2})); });
+})();
+/* ===== MILK POUR (v132): the way into and out of the fight. Milk runs down over the screen in fat drips, `mid` runs while everything is covered, then the sheet slides off the bottom. ===== */
+function milkPour(mid, done){
+  const W = innerWidth, H = innerHeight, D = Math.min(2, devicePixelRatio || 1), cv = document.createElement('canvas'), c = cv.getContext('2d'); cv.width = W*D; cv.height = H*D;
+  cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;z-index:99999;pointer-events:auto;touch-action:none'; document.body.append(cv);
+  const IN = 620, HOLD = 110, OUT = 640, t0 = performance.now(), n = Math.max(4, Math.round(W/82)); let swapped = false;
+  const drips = up => Array.from({length:n}, (_, i) => ({x:(i + .5 + rand(-.1, .1))*W/n, w:W/n*rand(.27, .43), l:(.12 + .88*Math.pow(rand(0, 1), 1.3))*H*(up ? .13 : .3), s:rand(.75, 1.25)}));
+  const A = drips(false), B = drips(true), cl = v => Math.max(0, Math.min(1, v)), xs = Array.from({length:Math.ceil(W/2) + 2}, (_, i) => i*2);
+  // soft square bumps = fat fingers with round ends; each finger runs at its own speed
+  const smooth = v => { for(let q = 0; q < 2; q++) v = v.map((_, i) => { let a = 0, m = 0; for(let j = -4; j <= 4; j++){ const w = v[i + j]; if(w !== undefined){ a += w; m++; } } return a/m; }); return v; };
+  const line = (base, F, k, dir) => smooth(xs.map(x => { let y = 0; for(const d of F){ const u = Math.abs(x - d.x)/d.w; if(u < 1.35){ const L = d.l*cl(k*d.s), r = Math.min(L, d.w); y = Math.max(y, u < 1 ? L - r + r*Math.sqrt(1 - u*u) : 0); } } return base + dir*y + Math.sin(x*.02 + base*.01)*7; }));
+  const sheet = (top, bot) => { c.beginPath(); xs.forEach((x, i) => c.lineTo(x, top ? top[i] : -30)); for(let i = xs.length - 1; i >= 0; i--) c.lineTo(xs[i], bot ? bot[i] : H + 30); c.closePath(); };
+  const edge = (e, off) => { c.beginPath(); xs.forEach((x, i) => c.lineTo(x, e[i] + off)); };
+  const paint = (top, bot) => { c.setTransform(D, 0, 0, D, 0, 0); c.clearRect(0, 0, W, H); c.lineJoin = c.lineCap = 'round'; sheet(top, bot); c.fillStyle = '#fbfdff'; c.fill(); c.save(); c.clip();
+    const e = bot || top, s = bot ? -1 : 1; if(e){ c.lineWidth = 34; c.strokeStyle = '#d6e8f8'; edge(e, 0); c.stroke(); c.lineWidth = 17; c.strokeStyle = '#b4d3ee'; edge(e, 0); c.stroke(); (bot ? A : B).forEach(d => { const i = Math.round(d.x/2), y = e[Math.min(e.length - 1, Math.max(0, i))]; c.fillStyle = '#fff'; c.beginPath(); c.ellipse(d.x - d.w*.42, y + s*(d.w*.9 + 22), d.w*.12, 20, 0, 0, 7); c.fill(); }); }
+    c.restore(); if(e){ c.lineWidth = 6; c.strokeStyle = '#5a1f3a'; edge(e, 0); c.stroke(); } };
+  const step = now => { const t = now - t0;
+    if(t < IN){ const k = t/IN, p = k*k*(1.6 - .6*k); paint(null, line(-H*.34 + p*H*1.4, A, .15 + k*1.1, 1)); }
+    else if(t < IN + HOLD){ if(!swapped){ paint(null, null); swapped = true; mid(); } }
+    else { if(!swapped){ swapped = true; mid(); } const k = Math.min(1, (t - IN - HOLD)/OUT), p = k*k; paint(line(-40 + p*(H*1.22 + 40), B, k*2.2, -1), null); if(k >= 1){ cv.remove(); done && done(); return; } }
+    requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+/* ===== MILK BOSS FIGHT (v129): replaces the carton scene. Tap = punch lands where she taps; HP bar; beaten pose at half; knockout. ===== */
+(() => {
+  const POSES = {r:.9532, idle:[52, 18, 0, 1], ouch:[60.5, 18.5, 14, .95], weak:[48, 15.5, -2, .95], ko:[55, 31.5, -2, .85]};      // name -> [label x %, y %, rotation, size], and the box ratio
+  const world = document.createElement('div'); world.className = 'mk-world';
+  world.innerHTML = '<picture><source media="(min-aspect-ratio:1/1)" srcset="art/mk_arena_wide.webp"><img class="mk-bg" src="art/mk_arena.webp" alt="" draggable="false"></picture>';
+  stage.prepend(world); world.append(carton);
+  carton.style.setProperty('--mk-r', POSES.r);
+  const star = '<i><svg viewBox="0 0 24 24"><path d="M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.2L12 17.6l-6.400 3.600 1.400-7.200-5.300-5 7.200-.9z" fill="#ffc93a" stroke="#5a1f3a" stroke-width="2" stroke-linejoin="round"/></svg></i>';
+  carton.innerHTML = '<div class="mk-sh"></div><img class="mk-puddle" src="art/mk_puddle.webp" alt=""><div class="carton-in"><div class="mk-bob">' + ['idle', 'ouch', 'weak', 'ko'].map(n => { const [x, y, r, k] = POSES[n];
+    return `<div class="mk-pose" data-p="${n}"><img src="${{idle:'art/mk_idle.webp', ouch:'art/mk_ouch.webp', weak:'art/mk_weak.webp', ko:'art/mk_ko.webp'}[n]}" alt="" draggable="false">${k ? `<b style="left:${x}%;top:${y}%;rotate:${r}deg;scale:${k}">חלב</b>` : ''}</div>`; }).join('') + '</div></div><div class="mk-stars">' + star.repeat(3) + '</div>';
+  const body = carton.querySelector('.carton-in'), sh = carton.querySelector('.mk-sh'), puddle = carton.querySelector('.mk-puddle');
+  const flash = document.createElement('div'); flash.className = 'mk-flash'; stage.append(flash);
+  const bar = document.createElement('div'); bar.className = 'mk-hp'; bar.innerHTML = '<span>חלב</span><div class="mk-bar"><i class="lag"></i><i class="now"></i></div>'; stage.append(bar);
+  const [lag, now] = bar.querySelectorAll('i');
+  const ART = {star1:'art/mk_star1.webp', star2:'art/mk_star2.webp', crown:'art/mk_crown.webp', splat:'art/mk_splat.webp', drop:'art/mk_drop.webp'};
+  Object.values(ART).forEach(s => { new Image().src = s; });
+  let T = [], tap = null; const at = (ms, f) => T.push(setTimeout(f, ms));
+  const pose = n => carton.querySelectorAll('.mk-pose').forEach(p => p.classList.toggle('on', p.dataset.p === n));
+  const rest = () => pose(hp <= MILK_HP/2 ? 'weak' : 'idle');
+  const life = v => { [lag, now].forEach(b => b.style.transform = `scaleX(${v})`); bar.classList.toggle('low', v <= .5 && v > 0); };
+  const quake = (p, ms) => { const k = [{transform:'translate(0,0)'}]; for(let i = 1; i < 7; i++) k.push({transform:`translate(${rand(-p, p)*(1 - i/7)}px,${rand(-p, p)*(1 - i/7)}px)`}); k.push({transform:'translate(0,0)'}); world.animate(k, {duration:ms}); };
+  const white = (o, ms) => flash.animate([{opacity:o}, {opacity:0}], {duration:ms, easing:'ease-out'});
+  // one flying picture, centred on x,y (screen px)
+  const fly = (src, w, x, y, kf, opt, cls = '') => { const i = new Image(); i.src = src; i.alt = ''; i.className = 'mk-fx ' + cls; i.style.cssText = `width:${w}px;left:${x - w/2}px;top:${y}px;translate:0 -50%`; stage.append(i); i.animate(kf, {fill:'both', ...opt}).onfinish = () => i.remove(); return i; };
+  const spray = (x, y, dir, n, pow) => { for(let i = 0; i < n; i++){ const a = -Math.PI/2 + dir*rand(.1, 1.3) + rand(-.5, .5), v = rand(.5, 1)*pow, w = rand(13, 34), dx = Math.cos(a)*v, up = Math.sin(a)*v, ms = rand(520, 820), k = [];
+    for(let j = 0; j <= 6; j++){ const t = j/6, px = dx*t, py = up*t + pow*1.35*t*t, dir2 = Math.atan2(up + 2.7*pow*t, dx)*180/Math.PI - 90; k.push({transform:`translate(${px}px,${py}px) rotate(${dir2}deg) scale(${j ? 1 - .45*t : .3})`, opacity:t > .85 ? 0 : 1}); } fly(ART.drop, w, x + rand(-34, 34), y + rand(-26, 26), k, {duration:ms, easing:'linear'}); } };
+  // a gulp of milk flies out of him in an arc, and where it lands it becomes a puddle that stays: flat, small and far at the back, big at the front, always under the boss
+  let spots = [], side = 1; const spill = (x0, y0, late = 0, to = -side) => { const H = world.clientHeight, W = world.clientWidth, d = Math.pow(rand(0, 1), .65), y = (.675 + .27*d)*H, w = (74 + 104*d)*rand(.8, 1.15); side = to; const x = W*(.5 + side*rand(.27, .46)), f = Math.random() < .5 ? -1 : 1, flat = Math.random() < .5;
+    const i = new Image(); i.src = flat ? 'art/mk_puddle.webp' : ART.splat; i.alt = ''; i.className = 'mk-spot'; i.style.cssText = `width:${flat ? w : w*.82}px;left:${x}px;top:${y}px`; const base = flat ? `translate(-50%,-50%) scale(${f},.82)` : `translate(-50%,-50%) scaleY(.36) rotate(${rand(0, 360)}deg)`; i.style.transform = base;
+    // the flight: one fat drop and two small ones behind it, nose first along the arc, growing if it comes towards us
+    const x1 = x - 14, y1 = y - 14, ms = rand(430, 560), top = Math.min(y0, y1) - rand(30, 80), up = y0 - top, down = y1 - top, tk = Math.sqrt(up)/(Math.sqrt(up) + Math.sqrt(down)), pt = t => [(x1 - x0)*t, t < tk ? -up*(1 - (1 - t/tk)**2) : -up + down*((t - tk)/(1 - tk))**2];
+    [[0, 1], [38, .58], [70, .42]].forEach(([lag2, k]) => { const kf = []; for(let j = 0; j <= 12; j++){ const t = j/12, [px, py] = pt(t), [qx, qy] = pt(Math.min(1, t + .03)), [ox, oy] = pt(Math.max(0, t - .03)); kf.push({transform:`translate(${px}px,${py}px) rotate(${Math.atan2(qy - oy, qx - ox)*180/Math.PI - 90}deg) scale(${(j ? .7 + .5*d*t : .35)*k})`}); }
+      fly(ART.drop, 60, x0, y0, kf, {duration:ms, delay:late + lag2, easing:'linear'}); });
+    late += ms - 10; at(late, () => { if(mode !== 'off') [-1, 1].forEach(s => spray(x1, y1, s, 2, 70)); });
+    carton.before(i); spots.push(i); i.animate([{transform:base + ' scale(0)', opacity:1}, {transform:base + ' scale(1.18)', offset:.55, opacity:1}, {transform:base, opacity:1}], {duration:300, delay:late, easing:'ease-out', fill:'backwards'}); if(spots.length > 9) { const o = spots.shift(); o.animate([{opacity:1}, {opacity:0}], 300).onfinish = () => o.remove(); } };
+
+  resetCarton = () => { T.forEach(clearTimeout); T = []; spots.forEach(o => o.remove()); spots = []; hp = MILK_HP; inFlight = 0; mode = 'intro'; carton.classList.remove('dead', 'hurt', 'weak'); stage.classList.remove('ko'); stage.classList.add('intro'); [body, sh, puddle, world].forEach(e => e.getAnimations().forEach(a => a.cancel())); puddle.style.transform = ''; pose('idle');
+    $('#stageWin').classList.remove('show'); $('#stageHint').style.visibility = 'visible'; bar.style.opacity = ''; [lag, now].forEach(b => { b.style.transition = 'none'; b.style.transform = 'scaleX(0)'; }); };
+  /* fight music: the card's song fades out, the fight track loops; the knockout slows it down like a stopped record; the song comes back on the way out */
+  // Music: "Cyborg Ninja" by Kevin MacLeod (incompetech.com), licensed under Creative Commons By Attribution 4.0, https://creativecommons.org/licenses/by/4.0/ (shortened to a loop)
+  SFX['milk.music'] = {src:'sfx/fight_music.mp3', vol:.75};
+  // both songs go through a low-pass while the milk covers the screen: the card's song drowns in it, the fight track surfaces from it (and the other way round on the way out)
+  const drown = (o, from, to, sec) => { const t = sfxAC.currentTime; if(!o.lp){ o.lp = sfxAC.createBiquadFilter(); o.lp.type = 'lowpass'; o.g.disconnect(); o.g.connect(o.lp).connect(sfxMaster); } const q = o.lp.frequency; q.cancelScheduledValues(t); q.setValueAtTime(from, t); q.exponentialRampToValueAtTime(to, t + sec); };
+  SFX['milk.win'] = {src:'sfx/milk_win.mp3', vol:.95};
+  let track = null; const songTo = (v, sec) => { if(!music || !music.on) return; const g = music.g.gain, t = sfxAC.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(v, t + sec); };
+  const fightMusic = window.fightMusic = src => { const s = SFX['milk.music']; if(src) s.src = src; if(SFX_LAB || !sfxCtx()) return; fightStop(.15); songTo(.0001, .25); const me = track = {}; sfxLoad(s.src).then(buf => { if(track !== me) return; const n = me.n = sfxAC.createBufferSource(), g = me.g = sfxAC.createGain(); n.buffer = buf; n.loop = true; g.gain.value = s.vol; n.connect(g).connect(sfxMaster); if(!src) drown(me, 260, 20000, .7); n.start(); }).catch(() => {}); };
+  const fightStop = (sec, brake) => { const o = track; track = null; if(!o || !o.n) return; const t = sfxAC.currentTime; if(brake){ o.n.playbackRate.setValueAtTime(1, t); o.n.playbackRate.linearRampToValueAtTime(.25, t + sec); } o.g.gain.setValueAtTime(o.g.gain.value, t); o.g.gain.linearRampToValueAtTime(0, t + sec); o.n.stop(t + sec + .05); };
+  document.addEventListener('visibilitychange', () => { if(!track || !track.g) return; track.g.gain.value = document.hidden ? 0 : SFX['milk.music'].vol; });
+  // the tap on the button: milk pours over the page, the ring is behind it
+  let busy = false; document.addEventListener('click', e => { if(!badge.contains(e.target)) return; e.stopImmediatePropagation(); e.preventDefault(); if(busy || mode !== 'off') return; busy = true; buzz(); sfx('milk.open'); sfxCtx() && sfxLoad(SFX['milk.music'].src).catch(() => {}); if(music && music.on && sfxCtx()) drown(music, 20000, 240, .6); badge.animate([{scale:1}, {scale:.8, offset:.3}, {scale:1.15, offset:.6}, {scale:1}], {duration:300});
+    milkPour(() => { resetCarton(); badge.classList.add('away'); stage.style.transition = 'none'; stage.classList.add('show'); document.body.classList.add('locked'); fightMusic(); body.style.visibility = 'hidden'; at(260, enter); }); }, true);
+  const leave = () => milkPour(() => { mode = 'off'; stage.classList.remove('show'); badge.classList.remove('away'); document.body.classList.remove('locked'); if(music && music.on) drown(music, 240, 20000, 1.1); songTo(music ? music.vol : 0, .5); }, () => { busy = false; stage.style.transition = ''; });
+  // entrance: he drops in from above, the ring shakes, the bar fills up
+  const enter = () => { body.style.visibility = '';
+    body.animate([{transform:'translateY(-130vh) scale(.92,1.1)', easing:'cubic-bezier(.6,0,.9,.6)'}, {transform:'translateY(0) scale(.94,1.08)', offset:.5}, {transform:'scale(1.22,.76)', offset:.6, easing:'ease-out'}, {transform:'translateY(-5%) scale(.95,1.06)', offset:.78}, {transform:'none'}], {duration:900, fill:'backwards'});
+    sh.animate([{transform:'scale(.2)', opacity:0}, {transform:'scale(1)', opacity:1, offset:.5}, {transform:'scale(1.15)', offset:.6}, {transform:'none'}], {duration:900});
+    at(455, () => { quake(16, 420); sfx('milk.punch'); const r = carton.getBoundingClientRect(); for(const s of [-1, 1]) spray(r.left + r.width*(.5 + s*.3), r.bottom - 6, s, 5, 120); });
+    at(560, () => { [lag, now].forEach(b => { b.style.transition = 'transform .45s cubic-bezier(.3,1.2,.5,1)'; b.style.transform = 'scaleX(1)'; }); });
+    at(960, () => { [lag, now].forEach(b => b.style.transition = ''); stage.classList.remove('intro'); mode = 'fight'; }); };
+  stage.addEventListener('pointerdown', e => { tap = {x:e.clientX, y:e.clientY, t:performance.now()}; }, true);
+
+  punchAt = () => { inFlight++; const r = carton.getBoundingClientRect(), c = {x:r.left + r.width*.5, y:r.top + r.height*.47}, fresh = tap && performance.now() - tap.t < 60;
+    const cl = (v, m, s) => Math.max(m - s, Math.min(m + s, v)), tx = fresh ? cl(tap.x, c.x, r.width*.2) : c.x + rand(-.17, .17)*r.width, ty = fresh ? cl(tap.y, c.y, r.height*.2) : c.y + rand(-.16, .16)*r.height;
+    const s = Math.random() < .5 ? -1 : 1, ey = rand(.25, .95)*innerHeight, ex = s < 0 ? -40 : innerWidth + 40, ang = Math.atan2(ty - ey, tx - ex), h = FIST.h*1.12, L = h*FIST.ratio, D = Math.hypot(tx - ex, ty - ey) + L*.6;
+    const arm = document.createElement('div'); arm.className = 'arm'; arm.style.cssText = `width:${L}px;height:${h}px;transform:translate(${tx - L}px,${ty - h/2}px) rotate(${ang}rad)${s > 0 ? ' scaleY(-1)' : ''}`; arm.innerHTML = `<div class="arm-in"><img src="${FIST.img}" style="width:${L}px" alt=""></div>`; document.body.append(arm);
+    arm.firstChild.animate([{transform:`translateX(${-D}px) scale(.9)`, easing:'cubic-bezier(.7,0,1,.5)'}, {offset:.24, transform:'translateX(10px) scale(1.06)'}, {offset:.42, transform:'translateX(4px) scale(1.03)', easing:'cubic-bezier(.4,0,.6,1)'}, {transform:`translateX(${-D}px) scale(.9)`}], {duration:480, fill:'forwards'}).onfinish = () => arm.remove();
+    setTimeout(() => hit(tx, ty, -s), 135); };
+
+  hit = (x, y, dir) => { inFlight--; if(mode !== 'fight') return; hp--; buzz(); sfx('milk.punch'); life(hp/MILK_HP); const last = hp <= 0, w = last ? 330 : rand(190, 235), r = rand(-25, 25);
+    fly(Math.random() < .5 ? ART.star1 : ART.star2, w, x, y, [{transform:`rotate(${r - 20}deg) scale(.25)`, opacity:1}, {transform:`rotate(${r}deg) scale(1.12)`, offset:.28}, {transform:`rotate(${r + 4}deg) scale(1)`, offset:.62, opacity:1}, {transform:`rotate(${r + 10}deg) scale(1.25)`, opacity:0}], {duration:last ? 460 : 300, easing:'ease-out'});
+    spray(x, y, dir, last ? 16 : 7, last ? 330 : 210); quake(last ? 24 : 9, last ? 520 : 210); if(last || Math.random() < .6) spill(x, y, 0, dir); if(last) return defeat(dir);
+    white(.22, 110); if(hp === MILK_HP/2){ carton.classList.add('weak'); spill(x, y, 60, -dir); }
+    pose('ouch'); clearTimeout(hit.t); hit.t = setTimeout(rest, 300); body.getAnimations().forEach(a => a.cancel());
+    // held for a moment at full squash, that is what makes it feel heavy
+    body.animate([{transform:'none'}, {transform:`translateX(${dir*7}%) rotate(${dir*11}deg) scale(.88,1.07)`, offset:.1}, {transform:`translateX(${dir*9}%) rotate(${dir*13}deg) scale(.86,1.08)`, offset:.34, easing:'ease-in-out'}, {transform:`translateX(${-dir*2.5}%) rotate(${-dir*5}deg) scale(1.05,.95)`, offset:.7}, {transform:'none'}], {duration:400, easing:'ease-out'}); };
+
+  // wide screens: bigger arms, pushed outwards so each one comes from the edge of the screen (in the base version they ended in mid-air)
+  const tallFingers = middleFingers; middleFingers = () => { const W = innerWidth, H = innerHeight; if(W < H) return tallFingers(); const r = carton.getBoundingClientRect(), cx = r.left + r.width/2, cy = r.top + r.height*.56, h = MF.h*Math.max(.62, Math.min(1.7, H/560)), L = h*MF.ratio, off = -Math.max(W, H);
+    [-28, 4, 34, 66, 114, 146, 176, 208].forEach((deg, i) => { const th = deg*Math.PI/180, c = Math.cos(th), s = Math.sin(th), edge = Math.min((c > 0 ? W - cx : cx)/Math.max(.001, Math.abs(c)), (s > 0 ? H - cy : cy)/Math.max(.001, Math.abs(s))), d = Math.max(r.width*.36, edge - L*.86 + h*.3*Math.abs(s*c)), x = cx + c*d, y = cy + s*d;
+      const arm = document.createElement('div'); arm.className = 'mf'; arm.style.cssText = `width:${L}px;height:${h}px;transform:translate(${x - L}px,${y - h/2}px) rotate(${th + Math.PI}rad)${c > 0 ? ' scaleY(-1)' : ''}`; arm.innerHTML = armHTML({...MF, h}); stage.insertBefore(arm, $('#stageWin')); const inner = arm.firstChild;
+      inner.animate([{transform:`translateX(${off}px)`}, {transform:'translateX(14px)'}, {transform:'translateX(0)'}], {duration:520, delay:i*70, easing:'cubic-bezier(.3,1.2,.5,1)', fill:'backwards'}).onfinish = () => inner.animate([{transform:'none'}, {transform:'translateX(-12px) rotate(-4deg)'}, {transform:'none'}], {duration:420, iterations:Infinity, easing:'ease-in-out'}); mfArms.push(arm); }); };
+  defeat = (dir = 1) => { mode = 'dead'; clearTimeout(hit.t); sfx('milk.smash'); fightStop(.9, true); navigator.vibrate && navigator.vibrate([30, 40, 60]); $('#stageHint').style.visibility = 'hidden'; stage.classList.add('ko'); pose('ouch'); white(.95, 420); const q = carton.getBoundingClientRect(), qx = q.left + q.width/2, qy = q.top + q.height*.45; spill(qx, qy, 60); spill(qx, qy, 120);
+    body.getAnimations().forEach(a => a.cancel());
+    const up = body.animate([{transformOrigin:'50% 55%', transform:`rotate(${dir*8}deg) scale(.84,1.1)`}, {transformOrigin:'50% 55%', transform:`translateX(${dir*4}%) rotate(${dir*12}deg) scale(.84,1.1)`, offset:.16, easing:'cubic-bezier(.2,.6,.5,1)'}, {transformOrigin:'50% 55%', transform:`translateY(-52%) rotate(${dir*190}deg) scale(.9)`, offset:.56, easing:'cubic-bezier(.5,0,.9,.6)'}, {transformOrigin:'50% 55%', transform:`translateY(0) rotate(${dir*360}deg) scale(1)`}], {duration:900});
+    up.onfinish = () => { if(mode !== 'dead') return; pose('ko'); carton.classList.add('dead'); sfx('milk.punch'); quake(20, 460); const r = carton.getBoundingClientRect(), x = r.left + r.width/2, y = r.bottom;
+      fly(ART.crown, r.width*1.15, x, y - r.width*.32, [{transform:'translateY(38%) scale(.5,.1)', opacity:1}, {transform:'translateY(0) scale(1.06,1.12)', offset:.32, opacity:1}, {transform:'translateY(2%) scale(1.1,1)', offset:.55, opacity:1}, {transform:'translateY(46%) scale(1.25,.15)', opacity:0}], {duration:700, easing:'ease-out'}); for(const s of [-1, 1]) spray(x + s*r.width*.25, y - 10, s, 8, 230);
+      puddle.animate([{transform:'scale(0)'}, {transform:'scale(1.1)', offset:.6}, {transform:'scale(1)'}], {duration:620, easing:'ease-out', fill:'forwards'});
+      body.animate([{transform:'scale(1.25,.7)'}, {transform:'translateY(-6%) scale(.94,1.08)', offset:.4}, {transform:'scale(1.05,.95)', offset:.72}, {transform:'none'}], {duration:520, easing:'ease-out'}); };
+    at(1200, () => { sfx('milk.win'); $('#stageWin').classList.add('show'); burst(innerWidth/2, innerHeight*.2, 90, 15); }); at(1550, middleFingers); at(5000, clearFingers);
+    at(5150, () => { sfx('milk.open'); leave(); }); };
 })();
 </script>
 <script>
